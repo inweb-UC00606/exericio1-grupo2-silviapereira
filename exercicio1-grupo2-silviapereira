@@ -1,0 +1,56 @@
+from reserva import Reserva, criar_reserva
+
+# Array para armazenar as instâncias das reservas
+lista_reservas = []
+
+def main():
+    # 1. Criação das reservas iniciais (dados do enunciado)
+    # Formato: ID, NIF, Quarto, Preço, Noites
+    lista_reservas.append(Reserva(123, "123456789", 412, 85, 2))
+    lista_reservas.append(Reserva(124, "123123456", 234, 55, 3))
+    lista_reservas.append(Reserva(125, "513451232", 652, 82.5, 2))
+    lista_reservas.append(Reserva(126, "542123123", 102, 75, 1))
+
+    # 2. Menu de Interação
+    while True:
+        print("\n--- GESTÃO DE RESERVAS ---")
+        print("1 - Registar Reservas")
+        print("2 - Listar Reservas")
+        print("3 - Imprimir talão")
+        print("0 - Sair")
+        
+        opcao = input("Escolha a opção: ")
+
+        if opcao == "1":
+            id_r = input("ID: ")
+            nif = input("NIF: ")
+            q = input("Quarto: ")
+            p = float(input("Preço/Noite: "))
+            n = int(input("Noites: "))
+            # Uso da função do Grupo I
+            nova = criar_reserva(id_r, nif, q, p, n)
+            lista_reservas.append(nova)
+            print("Sucesso!")
+
+        elif opcao == "2":
+            print("\nID  | NIF        | Quarto | Valor Total")
+            for r in lista_reservas:
+                print(f"{r.id:<3} | {r.nif:<10} | {r.id_quarto:<6} | {r.calculaValor():.2f}€")
+
+        elif opcao == "3":
+            escolha = int(input("Qual o ID da reserva para o talão? "))
+            encontrado = False
+            for r in lista_reservas:
+                if r.id == escolha:
+                    r.imprimeTalao()
+                    encontrado = True
+                    break
+            if not encontrado:
+                print("Reserva não encontrada.")
+
+        elif opcao == "0":
+            print("A encerrar sistema...")
+            break
+
+if __name__ == "__main__":
+    main()
